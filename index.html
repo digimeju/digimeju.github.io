@@ -32,9 +32,15 @@
 </main>
 <script>
 // 게임을 추가하려면 아래 목록에 한 줄씩 넣으세요. image는 없어도 됩니다.
-// 예: { title: "게임 제목", desc: "한 줄 설명", folder: "game1", image: "game1/thumb.png" },
+// mobile은 모바일 버전이 따로 있을 때만 넣어요. 휴대폰·태블릿에서는 그 폴더로 열립니다.
+// 예: { title: "게임 제목", desc: "한 줄 설명", folder: "game1", image: "game1/thumb.jpg" },
 const games = [
+  { title: "큐브업", desc: "움직이는 블록을 딱 맞춰 높이 쌓아요.", folder: "cubeup", mobile: "cubeup/mobile", image: "cubeup/thumb.jpg" },
+  { title: "원라인", desc: "모든 칸을 한 줄로 이어서 채워요.", folder: "oneline", image: "oneline/thumb.jpg" },
+  { title: "라인투라인", desc: "빛줄기를 꺾어 골까지 연결해요.", folder: "linetoline", image: "linetoline/thumb.jpg" },
+  { title: "모양블록맞추기", desc: "블록을 끌어다 홈을 꽉 채워요.", folder: "shapeblock", image: "shapeblock/thumb.jpg" },
 ];
+const isMobile = matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 const list = document.getElementById("games");
 if (!games.length) {
@@ -46,7 +52,7 @@ if (!games.length) {
 for (const g of games) {
   const a = document.createElement("a");
   a.className = "game";
-  a.href = "./" + g.folder + "/";
+  a.href = "./" + (isMobile && g.mobile ? g.mobile : g.folder) + "/";
   if (g.image) {
     const img = document.createElement("img");
     img.className = "thumb";
