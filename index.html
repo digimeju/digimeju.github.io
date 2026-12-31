@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di의 게임방</title>
+<style>
+  :root { --bg:#10231f; --panel:#18332d; --line:#2c5148; --text:#f3efdf; --sub:#a9c0b6; --accent:#ffb84d; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.6; }
+  main { max-width:960px; margin:0 auto; padding:64px 20px; }
+  h1 { margin:0; font-size:clamp(2.2rem,8vw,4rem); line-height:1.15; letter-spacing:-.03em; }
+  .intro { margin:12px 0 40px; color:var(--sub); }
+  #games { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  .game { display:block; overflow:hidden; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; color:inherit; text-decoration:none; }
+  .game:hover, .game:focus-visible { border-color:var(--accent); outline:none; }
+  .thumb { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:var(--line); }
+  .body { padding:18px; }
+  h2 { margin:0 0 4px; font-size:1.2rem; }
+  .body p { margin:0 0 14px; color:var(--sub); }
+  .play { color:var(--accent); font-weight:700; }
+  .empty { padding:40px 20px; border:1px dashed var(--line); border-radius:12px; color:var(--sub); text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Di의 게임방</h1>
+  <p class="intro">직접 만든 웹게임을 모아 둔 곳이에요.</p>
+  <section id="games" aria-label="게임 목록"></section>
+</main>
+<script>
+// 게임을 추가하려면 아래 목록에 한 줄씩 넣으세요. image는 없어도 됩니다.
+// 예: { title: "게임 제목", desc: "한 줄 설명", folder: "game1", image: "game1/thumb.png" },
+const games = [
+];
+
+const list = document.getElementById("games");
+if (!games.length) {
+  const p = document.createElement("p");
+  p.className = "empty";
+  p.textContent = "첫 게임을 준비하고 있어요.";
+  list.replaceWith(p);
+}
+for (const g of games) {
+  const a = document.createElement("a");
+  a.className = "game";
+  a.href = "./" + g.folder + "/";
+  if (g.image) {
+    const img = document.createElement("img");
+    img.className = "thumb";
+    img.src = "./" + g.image;
+    img.alt = "";
+    a.append(img);
+  }
+  const body = document.createElement("div");
+  body.className = "body";
+  const h = document.createElement("h2");
+  h.textContent = g.title;
+  const d = document.createElement("p");
+  d.textContent = g.desc || "";
+  const s = document.createElement("span");
+  s.className = "play";
+  s.textContent = "플레이";
+  body.append(h, d, s);
+  a.append(body);
+  list.append(a);
+}
+</script>
+</body>
+</html>
